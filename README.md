@@ -10,6 +10,7 @@ It adds hover and autocomplete support for:
 - `component`
 - `hydrate`
 - `props`
+- `dynamic` and `id` (dynamic islands)
 - `data-absolute-slot`
 
 This project is the dedicated home for AbsoluteJS editor tooling. Today it focuses on plain `.html` files, where TypeScript declarations alone are not enough.
@@ -34,6 +35,9 @@ code --install-extension /home/alexkahn/abs/absolutejs-vscode-extension/absolute
 - Attribute docs for island authoring, HTMX streaming authoring, and AbsoluteJS transport markers
 - Enumerated value suggestions for framework and hydrate modes
 - Go-to-definition from AbsoluteJS style module imports such as `*.module.scss`
+- Hover for `<!-- absolute:stream dynamic -->` in HTML templates, Angular components and Svelte components: the `@defer` or `{#await}` after it is a per-request hole in a partially pre-rendered page
+- Snippets: `abs-defer-dynamic` (a marked Angular `@defer`), `abs-await-dynamic` (a marked Svelte `{#await}`) and `abs-island-dynamic` (an `<absolute-island dynamic>`)
+- `dynamic` and `id` on `<absolute-island>`: an island rendered per request with props from the route's hole of its id
 
 ## Why this exists
 

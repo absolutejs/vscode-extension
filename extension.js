@@ -52,8 +52,52 @@ const islandAttributeDocs = new Map([
   [
     "props",
     "JSON-serialized props payload passed to the island component. In HTML, prefer single quotes around the attribute so the JSON can keep its double quotes."
+  ],
+  [
+    "dynamic",
+    "Render this island per request, as a hole in a partially pre-rendered page. The element's content is the fallback the shell keeps; the island renders server-side and hydrates, with props from the route's hole of its `id` (`defineHoles('/shop', { cart: ({ request }) => ({ ...props }) })`), or its own `props` when none is declared. Needs `id`."
+  ],
+  [
+    "id",
+    "With `dynamic`: the hole's id, matched by the route's holes."
   ]
 ]);
+
+const STREAM_DYNAMIC_MARKER = /<!--\s*absolute:stream\s+dynamic\s*-->/g;
+
+const streamDynamicDoc = new vscode.MarkdownString(
+  [
+    "```html",
+    "<!-- absolute:stream dynamic -->",
+    "@defer {",
+    "  <app-cart />",
+    "} @placeholder {",
+    "  <p>Loading…</p>",
+    "}",
+    "```",
+    "",
+    "**AbsoluteJS: a per-request hole.** The block that follows (an Angular `@defer`, or a Svelte `{#await}`) is left out of a partially pre-rendered page's cached shell: the shell keeps its placeholder, and the content renders for each request and streams in.",
+    "",
+    "Without the comment the block is static: rendered once, when the page is pre-rendered.",
+    "",
+    "On an Angular `@defer` it takes no hydrate trigger: the content is rendered by Angular itself. Angular rejects triggers it does not know, which is why this is a comment."
+  ].join("\n")
+);
+streamDynamicDoc.isTrusted = false;
+
+/* The marker comment under the cursor, in a template of any language. */
+function isOnStreamDynamicMarker(document, position) {
+  const line = document.lineAt(position.line).text;
+  for (const match of line.matchAll(STREAM_DYNAMIC_MARKER)) {
+    const start = match.index ?? 0;
+    if (position.character >= start && position.character <= start + match[0].length) return true;
+  }
+  return false;
+}
+
+function provideStreamDynamicHover(document, position) {
+  return isOnStreamDynamicMarker(document, position) ? new vscode.Hover(streamDynamicDoc) : null;
+}
 
 const globalAttributeDocs = new Map([
   [
@@ -105,6 +149,7 @@ function isInsideAbsoluteHTMXStreamSlot(document, position) {
 }
 
 function provideHover(document, position) {
+  if (isOnStreamDynamicMarker(document, position)) return new vscode.Hover(streamDynamicDoc);
   const word = getWordAt(document, position);
   if (!word) return null;
 
@@ -266,6 +311,11 @@ function activate(context) {
     vscode.languages.registerHoverProvider(htmlSelector, {
       provideHover
     }),
+    // Angular inline templates and Svelte components carry the marker too.
+    vscode.languages.registerHoverProvider(
+      [...scriptSelector, { language: "svelte" }],
+      { provideHover: provideStreamDynamicHover }
+    ),
     vscode.languages.registerDefinitionProvider(scriptSelector, {
       provideDefinition: provideStyleModuleDefinition
     }),

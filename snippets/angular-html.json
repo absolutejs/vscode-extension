@@ -1,0 +1,23 @@
+{
+	"AbsoluteJS dynamic @defer": {
+		"prefix": ["abs-defer-dynamic", "@defer dynamic"],
+		"description": "A native @defer that is a per-request hole in a partially pre-rendered AbsoluteJS page",
+		"body": [
+			"<!-- absolute:stream dynamic -->",
+			"@defer {",
+			"\t$0",
+			"} @placeholder {",
+			"\t<p>${1:Loading…}</p>",
+			"}"
+		]
+	},
+	"AbsoluteJS dynamic island": {
+		"prefix": ["abs-island-dynamic", "absolute-island dynamic"],
+		"description": "An HTML or HTMX island rendered per request, with props from the route's hole of its id",
+		"body": [
+			"<absolute-island dynamic id=\"${1:cart}\" framework=\"${2|react,svelte,vue,angular|}\" component=\"${3:Cart}\">",
+			"\t${4:<p>Loading…</p>}",
+			"</absolute-island>"
+		]
+	}
+}
