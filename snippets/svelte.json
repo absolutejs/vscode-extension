@@ -1,0 +1,14 @@
+{
+	"AbsoluteJS dynamic {#await}": {
+		"prefix": ["abs-await-dynamic", "{#await} dynamic"],
+		"description": "An {#await} that is a per-request hole in a partially pre-rendered AbsoluteJS page",
+		"body": [
+			"<!-- absolute:stream dynamic -->",
+			"{#await ${1:promise}}",
+			"\t<p>${2:Loading…}</p>",
+			"{:then ${3:value}}",
+			"\t$0",
+			"{/await}"
+		]
+	}
+}

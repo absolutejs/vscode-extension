@@ -48,6 +48,15 @@
         {
           "name": "props",
           "description": "JSON-serialized props payload passed to the target island component. In HTML, prefer single quotes around the attribute so the JSON can keep its double quotes."
+        },
+        {
+          "name": "dynamic",
+          "valueSet": "v",
+          "description": "Render this island per request, as a hole in a partially pre-rendered page: the element's content is the fallback the shell keeps, and the island renders server-side and hydrates with props from the route's hole of its id (defineHoles or a file route's holes export), or its own props when none is declared. Needs id."
+        },
+        {
+          "name": "id",
+          "description": "With dynamic: the hole's id, matched by the route's holes (defineHoles('/shop', { cart: ({ request }) => ({ ...props }) }))."
         }
       ]
     },

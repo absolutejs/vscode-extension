@@ -22,7 +22,8 @@
     "onLanguage:javascript",
     "onLanguage:javascriptreact",
     "onLanguage:typescript",
-    "onLanguage:typescriptreact"
+    "onLanguage:typescriptreact",
+    "onLanguage:svelte"
   ],
   "categories": [
     "Programming Languages",
@@ -45,11 +46,22 @@
     "changelog.json",
     "extension.js",
     "html-custom-data.json",
-    "package.json"
+    "package.json",
+    "snippets"
   ],
   "contributes": {
     "html.customData": [
       "./html-custom-data.json"
+    ],
+    "snippets": [
+      {
+        "language": "html",
+        "path": "./snippets/angular-html.json"
+      },
+      {
+        "language": "svelte",
+        "path": "./snippets/svelte.json"
+      }
     ]
   },
   "scripts": {
